@@ -22,6 +22,12 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v5
 
+      - name: Check project files
+        run: |
+          pwd
+          ls -la
+          find . -name settings.gradle.kts
+
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
@@ -36,11 +42,6 @@ jobs:
 
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 
-          if [ ! -f "$SDKMANAGER" ]; then
-            echo "ERROR: sdkmanager not found"
-            exit 1
-          fi
-
           bash "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses < /dev/null || true
 
           bash "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
@@ -54,8 +55,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
-        working-directory: ContractorKhata
-        run: gradle assembleDebug --stacktrace
+        run: gradle -p ContractorKhata assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
