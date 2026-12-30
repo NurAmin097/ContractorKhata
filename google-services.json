@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "933576680753",
+    "project_id": "contractorkhata",
+    "storage_bucket": "contractorkhata.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:933576680753:android:6e9f4ee2e28910652ebc10",
+        "android_client_info": {
+          "package_name": "com.example.contractorkhata"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUscAqQ7J0X0XOhZmUDHyEWThn26CB0LI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
